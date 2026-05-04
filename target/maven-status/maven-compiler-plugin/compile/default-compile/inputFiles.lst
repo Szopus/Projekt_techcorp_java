@@ -1,0 +1,12 @@
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/Main.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Company.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Developer.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Employee.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Manager.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Project.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/ProjectStatus.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Tester.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/engine/GameEngine.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/events/GameEvent.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/events/MarketSlowdownEvent.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/ui/ConsoleUI.java
