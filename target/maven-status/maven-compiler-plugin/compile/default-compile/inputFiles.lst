@@ -2,6 +2,7 @@
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Company.java
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Developer.java
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Employee.java
+/workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/GameResult.java
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Manager.java
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/Project.java
 /workspaces/Projekt_techcorp_java/src/main/java/com/university/techcorp/domain/ProjectStatus.java

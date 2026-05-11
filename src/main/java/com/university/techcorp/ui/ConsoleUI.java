@@ -15,7 +15,7 @@ public class ConsoleUI {
     };
 
     public void showTurn(int turn) {
-        System.out.println("\n=== TURN " + turn + " ===");
+        System.out.println("\n=== TURN " + turn + " / 20 ===");
     }
 
     public void showCompanyStatus(Company company) {

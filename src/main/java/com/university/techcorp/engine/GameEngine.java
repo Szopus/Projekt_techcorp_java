@@ -11,12 +11,15 @@ public class GameEngine {
     private ConsoleUI ui;
     private int turn;
     private boolean running;
+    private GameResult result;
+    private static final int MAX_TURNS = 20;
 
     public GameEngine(Company company, ConsoleUI ui) {
         this.company = company;
         this.ui = ui;
         this.turn = 1;
         this.running = true;
+        this.result = GameResult.IN_PROGRESS;
     }
 
     public void run() {
@@ -37,10 +40,13 @@ public class GameEngine {
                 default -> ui.showMessage("Invalid choice.");
             }
 
-            turn++;
+            if (running) {
+                evaluateGameResult();
+                turn++;
+            }
         }
 
-        ui.showMessage("Game ended.");
+        showFinalResult();
     }
 
     private void workOneTurn() {
@@ -114,5 +120,43 @@ public class GameEngine {
 
     private void assignEmployeeToProject() {
         ui.promptAssignEmployeeToProject(company);
+    }
+
+    private void evaluateGameResult() {
+        if (company.isBankrupt()) {
+            result = GameResult.PLAYER_LOSES;
+            running = false;
+            ui.showMessage("GAME OVER: Company is bankrupt!");
+            return;
+        }
+
+        if (company.allProjectsFinished()) {
+            result = GameResult.PLAYER_WINS;
+            running = false;
+            ui.showMessage("GAME OVER: All projects completed successfully!");
+            return;
+        }
+
+        if (turn >= MAX_TURNS) {
+            double companyValue = company.calculateCompanyValue();
+            if (companyValue >= 100000) {
+                result = GameResult.PLAYER_WINS;
+                ui.showMessage("GAME OVER: Target company value reached!");
+            } else {
+                result = GameResult.PLAYER_LOSES;
+                ui.showMessage("GAME OVER: Not enough value after " + MAX_TURNS + " turns.");
+            }
+            running = false;
+        }
+    }
+
+    private void showFinalResult() {
+        System.out.println();
+        System.out.println("========== GAME OVER ==========");
+        System.out.println("Result: " + result);
+        System.out.println("Turns played: " + turn);
+        System.out.println("Final cash: " + company.getCash());
+        System.out.println("Company value: " + company.calculateCompanyValue());
+        System.out.println("================================");
     }
 }

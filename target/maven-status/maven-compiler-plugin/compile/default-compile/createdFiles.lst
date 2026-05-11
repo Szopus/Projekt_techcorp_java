@@ -3,6 +3,7 @@ com/university/techcorp/domain/Tester.class
 com/university/techcorp/events/MarketSlowdownEvent.class
 com/university/techcorp/Main.class
 com/university/techcorp/domain/Project.class
+com/university/techcorp/domain/GameResult.class
 com/university/techcorp/engine/GameEngine.class
 com/university/techcorp/ui/ConsoleUI.class
 com/university/techcorp/domain/Employee.class

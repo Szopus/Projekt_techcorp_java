@@ -72,6 +72,32 @@ public class Company {
         return totalSalaries;
     }
 
+    public boolean isBankrupt() {
+        return cash < 0;
+    }
+
+    public boolean allProjectsFinished() {
+        if (projects.isEmpty()) {
+            return false;
+        }
+        for (Project p : projects) {
+            if (!p.isFinished()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public double calculateCompanyValue() {
+        double projectValue = 0;
+        for (Project p : projects) {
+            if (p.isFinished()) {
+                projectValue += p.getCashBonus();
+            }
+        }
+        return cash + projectValue;
+    }
+
     public void reduceCash(double amount) {
         cash -= amount;
     }
