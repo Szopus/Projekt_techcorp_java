@@ -72,7 +72,7 @@ public class ConsoleUI {
         System.out.println("Select Role:");
         System.out.println("1. Developer (Productivity: skill * 2)");
         System.out.println("2. Tester (Productivity: skill * 1)");
-        System.out.println("3. Manager (Productivity: skill / 2)");
+        System.out.println("3. Manager (Productivity: skill * 3 - Leadership boost)");
         System.out.print("Choice (1-3): ");
         int roleChoice = readChoice();
         if (roleChoice < 1 || roleChoice > 3) return null;
@@ -92,13 +92,14 @@ public class ConsoleUI {
         }
 
         if (skill < 1 || skill > 10) {
-            System.out.println("Invalid skill.");
+            System.out.println("Invalid skill. Must be between 1 and 10.");
             return null;
         }
 
-        int salary = 2000 + (skill * 1000);
+        // Balanced salary formula: base + skill multiplier
+        int salary = 500 + (skill * 300);
         System.out.println("Expected Salary: " + salary + " per turn.");
-        System.out.println("Recruitment Cost: " + (1000 + (skill * 500)) + " cash.");
+        System.out.println("Recruitment Cost: " + (500 + (skill * 200)) + " cash.");
 
         return new HireRequest(roleChoice, name, skill, salary);
     }

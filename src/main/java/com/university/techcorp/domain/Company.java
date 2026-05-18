@@ -26,7 +26,17 @@ public class Company {
     }
 
     public boolean hireEmployee(Employee employee, int skill) {
-        int recruitmentCost = 1000 + (skill * 500);
+        if (employee == null) {
+            System.out.println("Cannot hire null employee.");
+            return false;
+        }
+        
+        if (skill < 1 || skill > 10) {
+            System.out.println("Invalid skill level. Must be between 1 and 10.");
+            return false;
+        }
+        
+        int recruitmentCost = 500 + (skill * 200);
         
         if (cash >= recruitmentCost) {
             reduceCash(recruitmentCost);
@@ -63,14 +73,15 @@ public class Company {
         System.out.println("Project '" + project.getName() + "' completed! Bonus: +" + bonus + " cash.");
     }
 
-    public double paySalaries() {
+    public void paySalaries() {
         double totalSalaries = 0;
         for (Employee e : employees) {
-            totalSalaries += e.getSalary() * 0.5;
+            totalSalaries += e.getSalary();
         }
-        reduceCash(totalSalaries);
-        System.out.println("Salaries paid (50% discount): " + totalSalaries + " cash.");
-        return totalSalaries;
+        if (totalSalaries > 0) {
+            reduceCash(totalSalaries);
+            System.out.println("Salaries paid: " + totalSalaries + " cash.");
+        }
     }
 
     public boolean isBankrupt() {
