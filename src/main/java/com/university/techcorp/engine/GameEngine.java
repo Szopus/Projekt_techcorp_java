@@ -1,9 +1,9 @@
 package com.university.techcorp.engine;
 
 import com.university.techcorp.domain.*;
-import com.university.techcorp.events.GameEvent;
-import com.university.techcorp.events.MarketSlowdownEvent;
+import com.university.techcorp.events.*;
 import com.university.techcorp.ui.ConsoleUI;
+import java.util.Random;
 
 public class GameEngine {
 
@@ -13,6 +13,8 @@ public class GameEngine {
     private boolean running;
     private GameResult result;
     private static final int MAX_TURNS = 20;
+    private static final double TARGET_VALUE = 100000;
+    private final Random random = new Random();
 
     public GameEngine(Company company, ConsoleUI ui) {
         this.company = company;
@@ -41,6 +43,7 @@ public class GameEngine {
             }
 
             if (running) {
+                processRandomEvent();
                 evaluateGameResult();
                 turn++;
             }
@@ -122,6 +125,25 @@ public class GameEngine {
         ui.promptAssignEmployeeToProject(company);
     }
 
+    private void processRandomEvent() {
+        if (random.nextDouble() < 0.3) {
+            GameEvent event = getRandomEvent();
+            System.out.println("\n*** RANDOM EVENT ***");
+            event.apply(company);
+            System.out.println("*** END EVENT ***\n");
+        }
+    }
+
+    private GameEvent getRandomEvent() {
+        GameEvent[] events = {
+            new MarketSlowdownEvent(),
+            new ProductivityBoostEvent(),
+            new ClientBonusEvent(),
+            new EquipmentFailureEvent()
+        };
+        return events[random.nextInt(events.length)];
+    }
+
     private void evaluateGameResult() {
         if (company.isBankrupt()) {
             result = GameResult.PLAYER_LOSES;
@@ -130,16 +152,16 @@ public class GameEngine {
             return;
         }
 
-        if (company.allProjectsFinished()) {
+        if (company.reachedTargetValue()) {
             result = GameResult.PLAYER_WINS;
             running = false;
-            ui.showMessage("GAME OVER: All projects completed successfully!");
+            ui.showMessage("GAME OVER: Target value " + TARGET_VALUE + " reached!");
             return;
         }
 
         if (turn >= MAX_TURNS) {
             double companyValue = company.calculateCompanyValue();
-            if (companyValue >= 100000) {
+            if (companyValue >= TARGET_VALUE) {
                 result = GameResult.PLAYER_WINS;
                 ui.showMessage("GAME OVER: Target company value reached!");
             } else {
@@ -157,6 +179,7 @@ public class GameEngine {
         System.out.println("Turns played: " + turn);
         System.out.println("Final cash: " + company.getCash());
         System.out.println("Company value: " + company.calculateCompanyValue());
+        System.out.println("Target value: " + TARGET_VALUE);
         System.out.println("================================");
     }
 }

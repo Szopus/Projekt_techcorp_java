@@ -9,6 +9,7 @@ public class Company {
     private double cash;
     private List<Employee> employees;
     private List<Project> projects;
+    private static final double TARGET_VALUE = 100000;
 
     public Company(String name, double cash) {
         this.name = name;
@@ -65,15 +66,19 @@ public class Company {
     public double paySalaries() {
         double totalSalaries = 0;
         for (Employee e : employees) {
-            totalSalaries += e.getSalary();
+            totalSalaries += e.getSalary() * 0.5;
         }
         reduceCash(totalSalaries);
-        System.out.println("Salaries paid: " + totalSalaries + " cash.");
+        System.out.println("Salaries paid (50% discount): " + totalSalaries + " cash.");
         return totalSalaries;
     }
 
     public boolean isBankrupt() {
         return cash < 0;
+    }
+
+    public boolean reachedTargetValue() {
+        return calculateCompanyValue() >= TARGET_VALUE;
     }
 
     public boolean allProjectsFinished() {
@@ -120,5 +125,9 @@ public class Company {
 
     public List<Project> getProjects() {
         return projects;
+    }
+
+    public static double getTargetValue() {
+        return TARGET_VALUE;
     }
 }
