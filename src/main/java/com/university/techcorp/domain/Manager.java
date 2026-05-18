@@ -8,6 +8,6 @@ public class Manager extends Employee {
 
     @Override
     public int work() {
-        return skill / 2;
+        return skill * 3; // Manager provides significant leadership boost
     }
 }

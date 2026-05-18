@@ -66,7 +66,7 @@ public class GameEngine {
             collectFinishedBonuses();
             ui.showMessage("Work completed for this turn.");
         } else {
-            ui.showMessage("No projects are IN_PROGRESS. Start a project first.");
+            ui.showMessage("No projects are IN_PROGRESS. Start a project first or assign employees.");
         }
     }
 
